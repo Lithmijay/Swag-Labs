@@ -1,4 +1,4 @@
-# pages/login_page.py
+
 from selenium.webdriver.common.by import By
 from selenium.common.exceptions import NoSuchElementException
 import time
@@ -13,7 +13,7 @@ class LoginPage:
         self.login_button = (By.ID, "login-button")
         self.error_message = (By.CSS_SELECTOR, "h3[data-test='error'], h3.error-message-container")
 
-    # Actions
+    
     def enter_username(self, username):
         self.driver.find_element(*self.username_input).clear()
         self.driver.find_element(*self.username_input).send_keys(username)
@@ -24,8 +24,7 @@ class LoginPage:
 
     def click_login(self):
         self.driver.find_element(*self.login_button).click()
-        time.sleep(1)  # small wait for page update
-
+        time.sleep(1)  
     def get_error_message(self):
         try:
             return self.driver.find_element(*self.error_message).text
